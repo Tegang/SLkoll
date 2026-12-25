@@ -34,12 +34,38 @@
 <body>
 
   <!-- Byt ut nedanstående URL mot din riktiga Apps Script Web App URL -->
-  <iframe src="https://script.google.com/macros/s/AKfycbwmM_CMfawEYoHIvudLdKuwEu5xNVG0WXXLfBmGUwb_ljY41_Vh3nRGNUn58PVW54KMSw/exec?embedded=true" allow="geolocation *; autoplay; screen-wake-lock"></iframe>
+  <iframe id="slkollFrame" src="https://script.google.com/macros/s/AKfycbwmM_CMfawEYoHIvudLdKuwEu5xNVG0WXXLfBmGUwb_ljY41_Vh3nRGNUn58PVW54KMSw/exec?embedded=true" allow="geolocation; autoplay; screen-wake-lock"></iframe>
 
   <script>
     // Registrera Service Worker för PWA-stöd
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('sw.js').catch(function() {});
+    }
+  
+    // Hämta GPS-position och skicka till SLkoll
+    const slkollFrame = document.getElementById('slkollFrame');
+  
+    if (navigator.geolocation) {
+      navigator.geolocation.watchPosition(
+        function(position) {
+          slkollFrame.contentWindow.postMessage({
+            type: 'SLKOLL_GPS',
+            position: {
+              lat: position.coords.latitude,
+              lng: position.coords.longitude,
+              accuracy: position.coords.accuracy
+            }
+          }, '*');
+        },
+        function(error) {
+          console.error('GPS-fel:', error.message);
+        },
+        {
+          enableHighAccuracy: true,
+          maximumAge: 2000,
+          timeout: 15000
+        }
+      );
     }
   </script>
 </body>

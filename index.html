@@ -67,6 +67,18 @@
         }
       );
     }
+
+    // Testa kommunikation med Apps Script API
+    fetch(
+      'https://script.google.com/macros/s/AKfycbwmM_CMfawEYoHIvudLdKuwEu5xNVG0WXXLfBmGUwb_ljY41_Vh3nRGNUn58PVW54KMSw/exec?api=test'
+    )
+      .then(response => response.json())
+      .then(data => {
+        console.log('SLkoll API-test:', data);
+      })
+      .catch(error => {
+        console.error('SLkoll API-fel:', error);
+      });
   </script>
 </body>
 </html>

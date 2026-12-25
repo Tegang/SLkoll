@@ -37,6 +37,8 @@
   <iframe id="slkollFrame" src="https://script.google.com/macros/s/AKfycbwmM_CMfawEYoHIvudLdKuwEu5xNVG0WXXLfBmGUwb_ljY41_Vh3nRGNUn58PVW54KMSw/exec?embedded=true" allow="geolocation; autoplay; screen-wake-lock"></iframe>
 
   <script>
+    console.log('SLkoll GitHub JavaScript startar');
+
     // Registrera Service Worker för PWA-stöd
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('sw.js').catch(function() {});

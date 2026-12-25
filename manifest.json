@@ -1,0 +1,17 @@
+{
+  "name": "SLkoll",
+  "short_name": "SLkoll",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1a252f",
+  "theme_color": "#2c3e50",
+  "icons": [
+    {
+      "src": "SLkoll.png",
+      "sizes": "512x512",
+      "type": "image/png+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
